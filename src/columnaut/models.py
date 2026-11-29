@@ -42,7 +42,7 @@ class Finding:
     examples: tuple[str, ...] = ()
 
 
-# Kept as a compatibility name for callers that imported the Milestone 1 model.
+# Kept as a compatibility name for existing ingestion callers.
 IngestionWarning = Finding
 
 

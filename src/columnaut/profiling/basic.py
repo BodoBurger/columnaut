@@ -43,8 +43,8 @@ def dataset_overview(dataframe: pd.DataFrame) -> DatasetOverview:
 def column_overview(dataframe: pd.DataFrame) -> pd.DataFrame:
     """Return one row of basic physical characteristics per dataframe column.
 
-    Unhashable values are converted to strings only for the unique-value calculation; source
-    values and the dataframe itself remain unchanged.
+    Unique values are compared through collision-safe hashable representations; source values
+    and the dataframe itself remain unchanged.
     """
 
     records: list[dict[str, object]] = []
@@ -74,4 +74,3 @@ def format_bytes(size: int) -> str:
         if value < 1024 or unit == "TB":
             return f"{value:.1f} {unit}"
         value /= 1024
-    return f"{value:.1f} TB"
